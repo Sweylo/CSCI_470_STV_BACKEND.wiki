@@ -1,4 +1,4 @@
-# Chess Champions Backend API Documentation 
+# Chess Champions Backend API Documentation
 
 ## Quick Notes
 
@@ -10,37 +10,37 @@
 
 * ### get_board_by_id
     returns data that defines the layout and dimensions of boards
-	
+
 	* input JSON:
       ```json
-      { 
-          "action": "get_board_by_id", 
-          "board_id": 1 
+      {
+          "action": "get_board_by_id",
+          "board_id": 1
       }
       ```
 
 	* output JSON:
-      ```json
-		{
+  		```json
+  		{
 			"board_name": "standard",
 			"row_count": "8",
 			"col_count": "8",
 			"home_col": "1",
 			"coords": [
 				{
-					"row": 1,
-					"col": 1,
-					"class": 4
-				},
-				...
-				{
-					"row": 8,
-					"col": 8,
-					"class": 4
-				}
+  					"row": 1,
+  					"col": 1,
+  					"class": 4
+  				},
+  				...
+  				{
+  					"row": 8,
+  					"col": 8,
+  					"class": 4
+  				}
 			]
-		}
-      ```
+  		}
+      	```
 
 	* output HTTP code: **200**
 
@@ -50,7 +50,7 @@
     (have a valid user_token) to access this feature.
 
 	* input JSON:
-		```json
+		  ```json
       {
           "action": "search_matches",
           "user_id": 3,
@@ -60,29 +60,29 @@
 
 	* output JSON (there are available matches):
 		```json
-      {   
+      	{   
 			"results": [
-              {
-                  "match_id": 1,
-                  "match_name": null,
-                  "board_id": 1,
-                  "match_turn_count": 1,
-                  "match_status": 1
-              },
-              {
-                  "match_id": 2,
-                  "match_name": null,
-                  "board_id": 1,
-                  "match_turn_count": 1,
-                  "match_status": 1
-              }
-          ]
+		        {
+		            "match_id": 1,
+		            "match_name": null,
+		            "board_id": 1,
+		            "match_turn_count": 1,
+		            "match_status": 1
+		        },
+		        {
+		            "match_id": 2,
+		            "match_name": null,
+		            "board_id": 1,
+		            "match_turn_count": 1,
+		            "match_status": 1
+		        }
+		    ]
 		}
-      ```
+      	```
 
 	* output JSON (new match):
-      ```json
-      {
+      	```json
+      	{
 			"new_match": {
 				"match_id": 1,
 				"match_name": null,
@@ -91,14 +91,14 @@
 				"match_status": 1
 			}
 		}
-      ```
+		```
 
 	* output HTTP code (list matches): **200**
 	* output HTTP code (new match): **201**
 	* output HTTP code (token mismatch): **401**
 
 * ### check_login
-    Checks if the user is logged in. Uses PHP sessions to distinguish users (needs cookies 
+    Checks if the user is logged in. Uses PHP sessions to distinguish users (needs cookies
     enabled).
 
   * input JSON:
@@ -129,8 +129,8 @@
   * output HTTP code: **200**
 
 * ### login
-    Logs a user in and returns a token (to validate requests by the user) if credentials are 
-    correct. Currently sent in plain text (hence the necessity for an encrypted connection). Will 
+    Logs a user in and returns a token (to validate requests by the user) if credentials are
+    correct. Currently sent in plain text (hence the necessity for an encrypted connection). Will
     be hashed in future revisions.
 
     * input JSON:
@@ -162,7 +162,7 @@
 
 * ### logout
     Logs out the user. This resets the token.
-  
+
     * input JSON:
         ```json
         {
