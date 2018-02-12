@@ -50,7 +50,7 @@
     (have a valid user_token) to access this feature.
 
 	* input JSON:
-		  ```json
+	  ```json
       {
           "action": "search_matches",
           "user_id": 3,
