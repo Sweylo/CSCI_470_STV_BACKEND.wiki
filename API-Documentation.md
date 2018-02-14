@@ -120,7 +120,7 @@
             "user_id": 4,
             "user_name": "sweylo"
         }
-      ```
+        ```
 
     * output HTTP code: **200**
 
