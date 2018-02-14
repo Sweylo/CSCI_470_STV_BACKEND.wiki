@@ -8,130 +8,124 @@
 
 ## Actions
 
-* ### get_board_by_id
     returns data that defines the layout and dimensions of boards
 
-	* input JSON:
-      ```json
-      {
-          "action": "get_board_by_id",
-          "board_id": 1
-      }
-      ```
+    * input JSON:
+        ```json
+        {
+            "action": "get_board_by_id",
+            "board_id": 1
+        }
+        ```
 
-	* output JSON:
-  		```json
-  		{
-			"board_name": "standard",
-			"row_count": "8",
-			"col_count": "8",
-			"home_col": "1",
-			"coords": [
+    * output JSON:
+        ```json
+        {
+            "board_name": "standard",
+    		"row_count": "8",
+    		"col_count": "8",
+    		"home_col": "1",
+    		"coords": [
+                {
+                    "row": 1,
+					"col": 1,
+					"class": 4
+				},
+				...
 				{
-  					"row": 1,
-  					"col": 1,
-  					"class": 4
-  				},
-  				...
-  				{
-  					"row": 8,
-  					"col": 8,
-  					"class": 4
-  				}
-			]
-  		}
-      	```
-
-	* output HTTP code: **200**
-
-* ### search_matches
-	Checks if there are available matches and if so outputs them, if not, creates an entry in the
-	database to indicate the user is looking for a game. Also only allows users who are logged in
-    (have a valid user_token) to access this feature.
-
-	* input JSON:
-	  ```json
-      {
-          "action": "search_matches",
-          "user_id": 3,
-          "user_token": "72772be4e1029796375f392839faec85"
-      }
-      ```
-
-	* output JSON (there are available matches):
-		```json
-      	{   
-			"results": [
-		        {
-		            "match_id": 1,
-		            "match_name": null,
-		            "board_id": 1,
-		            "match_turn_count": 1,
-		            "match_status": 1
-		        },
-		        {
-		            "match_id": 2,
-		            "match_name": null,
-		            "board_id": 1,
-		            "match_turn_count": 1,
-		            "match_status": 1
-		        }
-		    ]
+				    "row": 8,
+					"col": 8,
+					"class": 4
+				}
+    		]
 		}
       	```
 
-	* output JSON (new match):
+    * output HTTP code: **200**
+
+    * ### search_matches
+        Checks if there are available matches and if so outputs them, if not, creates an entry in the database to indicate the user is looking for a game. Also only allows users who are logged in (have a valid user_token) to access this feature.
+
+    * input JSON:
+        ```json
+        {
+            "action": "search_matches",
+            "user_id": 3,
+            "user_token": "72772be4e1029796375f392839faec85"
+        }
+        ```
+
+    * output JSON (there are available matches):
+        ```json
+      	{   
+    		"results": [
+    	        {
+    	            "match_id": 1,
+    	            "match_name": null,
+    	            "board_id": 1,
+    	            "match_turn_count": 1,
+    	            "match_status": 1
+    	        },
+    	        {
+    	            "match_id": 2,
+    	            "match_name": null,
+    	            "board_id": 1,
+    	            "match_turn_count": 1,
+    	            "match_status": 1
+    	        }
+    	    ]
+    	}
+      	```
+
+    * output JSON (new match):
       	```json
       	{
-			"new_match": {
-				"match_id": 1,
-				"match_name": null,
-				"board_id": 1,
-				"match_turn_count": 1,
-				"match_status": 1
-			}
-		}
-		```
+            "new_match": {
+    			"match_id": 1,
+    			"match_name": null,
+    			"board_id": 1,
+    			"match_turn_count": 1,
+    			"match_status": 1
+    		}
+    	}
+    	```
 
-	* output HTTP code (list matches): **200**
-	* output HTTP code (new match): **201**
-	* output HTTP code (token mismatch): **401**
+    * output HTTP code (list matches): **200**
+    * output HTTP code (new match): **201**
+    * output HTTP code (token mismatch): **401**
 
-* ### check_login
-    Checks if the user is logged in. Uses PHP sessions to distinguish users (needs cookies
-    enabled).
+    * ### check_login
+    Checks if the user is logged in. Uses PHP sessions to distinguish users (needs cookies enabled).
 
-  * input JSON:
-      ```json
-      {
-          "action": "check_login"
-      }
+    * input JSON:
+        ```json
+        {
+            "action": "check_login"
+        }
+        ```
+
+    * output JSON (not logged in):
+        ```json
+        {
+            "logged_in": false,
+            "user_id": null,
+            "user_name": null
+        }
+        ```
+
+    * output JSON (logged in):
+        ```json
+        {
+            "logged_in": true,
+            "user_id": 4,
+            "user_name": "sweylo"
+        }
       ```
 
-  * output JSON (not logged in):
-      ```json
-      {
-          "logged_in": false,
-          "user_id": null,
-          "user_name": null
-      }
-      ```
+    * output HTTP code: **200**
 
-  * output JSON (logged in):
-      ```json
-      {
-          "logged_in": true,
-          "user_id": 4,
-          "user_name": "sweylo"
-      }
-      ```
-
-  * output HTTP code: **200**
-
-* ### login
-    Logs a user in and returns a token (to validate requests by the user) if credentials are
-    correct. Currently sent in plain text (hence the necessity for an encrypted connection). Will
-    be hashed in future revisions.
+    * ### login
+        Logs a user in and returns a token (to validate requests by the user) if credentials are correct. Currently sent in plain text (hence the necessity for an encrypted connection). Will be hashed in future revisions.
 
     * input JSON:
         ```json
@@ -176,3 +170,4 @@
         ```
 
     * output HTTP code: **204**
+* ### get_board_by_id
